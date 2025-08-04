@@ -1,43 +1,46 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Brain, Cog, Shield, Zap, Globe, Users, CheckCircle, Building2, Factory} from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const EcosystemSection = () => {
+  const { t } = useLanguage();
+
   const ecosystemFeatures = [
     {
       icon: Brain,
-      title: "Accelerate productivity",
-      description: "Daster, smarter execution with data-driven insights",
+      title: t('ecosystem.cards.0.title'),
+      description: t('ecosystem.cards.0.description'),
       gradient: "from-primary-500 to-primary-600"
     },
     {
       icon: Cog,
-      title: "Enterprise-ready",
-      description: "Flexible, scalable robotics components that can be configured for any industry application or use case",
+      title: t('ecosystem.cards.1.title'),
+      description: t('ecosystem.cards.1.description'),
       gradient: "from-success-500 to-success-600"
     },
     {
       icon: Building2,
-      title: "Modular Architecture",
-      description: "Designed to evolve with your needs",
+      title: t('ecosystem.cards.2.title'),
+      description: t('ecosystem.cards.2.description'),
       gradient: "from-red-500 to-red-600"
     },
     {
       icon: Zap,
-      title: "Real-time Analytics",
-      description: "Comprehensive monitoring and analytics dashboard providing insights into robot performance and operations",
+      title: t('ecosystem.cards.3.title'),
+      description: t('ecosystem.cards.3.description'),
       gradient: "from-yellow-500 to-orange-500"
     },
     {
       icon: Globe,
-      title: "Cloud Integration",
-      description: "Seamless cloud connectivity for remote monitoring, updates, and centralized management of robot fleets",
+      title: t('ecosystem.cards.4.title'),
+      description: t('ecosystem.cards.4.description'),
       gradient: "from-blue-500 to-indigo-500"
     },
     {
       icon: Factory,
-      title: "Industry-Agnostic",
-      description: "Built to solve robotics automation challenges across diverse sectors",
+      title: t('ecosystem.cards.5.title'),
+      description: t('ecosystem.cards.5.description'),
       gradient: "from-purple-500 to-pink-500"
     }
   ];
@@ -80,17 +83,16 @@ const EcosystemSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <Cpu className="h-4 w-4" />
-            <span>Robotics Ecosystem</span>
+            <span>{t('ecosystem.badge')}</span>
           </motion.div>
 
           <h2 className="text-5xl md:text-6xl font-bold text-secondary-900 mb-6">
-            Powering the Future of
-            <span className="block gradient-text">Intelligent Automation</span>
+            {t('ecosystem.title1')}
+            <span className="block gradient-text">{t('ecosystem.title2')}</span>
           </h2>
           
           <p className="text-xl text-secondary-600 max-w-3xl mx-auto leading-relaxed">
-            Our integrated robotics ecosystem combines modular hardware, 
-            and intelligent software to deliver robotics solutions across industries.
+            {t('ecosystem.subtitle')}
           </p>
         </motion.div>
 
@@ -113,24 +115,23 @@ const EcosystemSection = () => {
             <div className="absolute inset-8 bg-gradient-to-r from-white/95 to-transparent rounded-2xl flex items-center">
               <div className="max-w-2xl p-8">
                 <h3 className="text-3xl font-bold text-secondary-900 mb-4">
-                  Integrated Intelligence
+                  {t('ecosystem.integratedTitle')}
                 </h3>
                 <p className="text-secondary-600 text-lg leading-relaxed">
-                  Every component in our ecosystem is designed to work seamlessly together, 
-                  creating a unified platform that scales with your business needs.
+                  {t('ecosystem.integratedSubtitle')}
                 </p>
                 
                 <div className="flex items-center space-x-4 mt-6">
                   <CheckCircle className="h-6 w-6 text-success-500" />
-                  <span className="text-secondary-900 font-medium">Industry Agnostic</span>
+                  <span className="text-secondary-900 font-medium">{t('ecosystem.features.industryAgnostic')}</span>
                 </div>
                 <div className="flex items-center space-x-4 mt-2">
                   <CheckCircle className="h-6 w-6 text-success-500" />
-                  <span className="text-secondary-900 font-medium">Scalable Architecture</span>
+                  <span className="text-secondary-900 font-medium">{t('ecosystem.features.scalableArchitecture')}</span>
                 </div>
                 <div className="flex items-center space-x-4 mt-2">
                   <CheckCircle className="h-6 w-6 text-success-500" />
-                  <span className="text-secondary-900 font-medium">24/7 Autonomous Operation</span>
+                  <span className="text-secondary-900 font-medium">{t('ecosystem.features.autonomousOperation')}</span>
                 </div>
               </div>
             </div>
@@ -185,7 +186,7 @@ const EcosystemSection = () => {
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <p className="text-secondary-600 text-lg mb-8">
-            Ready to transform your industry with intelligent robots?
+            {t('ecosystem.ctaText')}
           </p>
           
           <motion.button
@@ -194,7 +195,7 @@ const EcosystemSection = () => {
             whileTap={{ scale: 0.95 }}
             onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
           >
-            <span>Reach out</span>
+            <span>{t('ecosystem.ctaButton')}</span>
             <motion.div
               className="ml-2"
               animate={{ x: [0, 5, 0] }}
