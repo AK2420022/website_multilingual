@@ -1,77 +1,46 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sprout, Factory, Heart, ArrowRight, PlayCircle, TrendingUp, Clock, Users } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const UseCasesSection = () => {
   const [activeCase, setActiveCase] = useState(0);
+  const { t } = useLanguage();
 
   const useCases = [
     {
       id: 'agriculture',
       icon: Sprout,
-      title: 'Agriculture Transformation',
-      subtitle: 'Smart Farming Solutions',
+      title: t('useCases.agriculture.title'),
+      subtitle: t('useCases.agriculture.subtitle'),
       image: 'https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf',
-      description: 'Transform farming with AI-powered robots that monitor crops, optimize irrigation, and automate harvesting for maximum yield and sustainability.',
-      benefits: [
-        { icon: TrendingUp, text: '40% increase in crop yield', color: 'success' },
-        { icon: Clock, text: '24/7 autonomous monitoring', color: 'primary' },
-        { icon: Users, text: 'Reduced labor costs by 60%', color: 'purple' }
-      ],
-      features: [
-        'Precision planting and seeding',
-        'Real-time soil analysis',
-        'Automated pest detection',
-        'Weather-adaptive irrigation',
-        'Crop health monitoring',
-        'Predictive harvest timing'
-      ],
+      description: t('useCases.agriculture.description'),
+      benefits: t('useCases.agriculture.benefits'),
+      features: t('useCases.agriculture.features'),
       gradient: 'from-success-500 to-success-600',
       bgColor: 'from-success-50 to-success-100'
     },
     {
       id: 'manufacturing',
       icon: Factory,
-      title: 'Manufacturing Excellence',
-      subtitle: 'Industry 4.0 Automation',
+      title: t('useCases.manufacturing.title'),
+      subtitle: t('useCases.manufacturing.subtitle'),
       image: 'https://images.unsplash.com/photo-1752614671119-4868a91efc14',
-      description: 'Revolutionize production lines with intelligent robots that ensure quality, reduce downtime, and optimize manufacturing processes.',
-      benefits: [
-        { icon: TrendingUp, text: '95% production efficiency', color: 'success' },
-        { icon: Clock, text: 'Zero unplanned downtime', color: 'primary' },
-        { icon: Users, text: 'Enhanced worker safety', color: 'purple' }
-      ],
-      features: [
-        'Quality control automation',
-        'Predictive maintenance',
-        'Assembly line optimization',
-        'Inventory management',
-        'Safety protocol enforcement',
-        'Real-time production analytics'
-      ],
+      description: t('useCases.manufacturing.description'),
+      benefits: t('useCases.manufacturing.benefits'),
+      features: t('useCases.manufacturing.features'),
       gradient: 'from-primary-500 to-primary-600',
       bgColor: 'from-primary-50 to-primary-100'
     },
     {
       id: 'healthcare',
       icon: Heart,
-      title: 'Healthcare Innovation',
-      subtitle: 'Medical Robotics Solutions',
+      title: t('useCases.healthcare.title'),
+      subtitle: t('useCases.healthcare.subtitle'),
       image: 'https://images.pexels.com/photos/6153356/pexels-photo-6153356.jpeg',
-      description: 'Enhance patient care with precision medical robots for surgery, rehabilitation, and patient monitoring systems.',
-      benefits: [
-        { icon: TrendingUp, text: '99.7% surgical precision', color: 'success' },
-        { icon: Clock, text: 'Continuous patient monitoring', color: 'primary' },
-        { icon: Users, text: 'Improved patient outcomes', color: 'purple' }
-      ],
-      features: [
-        'Minimally invasive surgery',
-        'Patient rehabilitation support',
-        'Medication delivery systems',
-        'Vital signs monitoring',
-        'Infection control protocols',
-        'Telemedicine integration'
-      ],
+      description: t('useCases.healthcare.description'),
+      benefits: t('useCases.healthcare.benefits'),
+      features: t('useCases.healthcare.features'),
       gradient: 'from-red-500 to-pink-500',
       bgColor: 'from-red-50 to-pink-50'
     }
@@ -115,16 +84,16 @@ const UseCasesSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <PlayCircle className="h-4 w-4" />
-            <span>Real-World Applications</span>
+            <span>{t('useCases.badge')}</span>
           </motion.div>
 
           <h2 className="text-5xl md:text-6xl font-bold text-secondary-900 mb-6">
-            Transforming
-            <span className="block gradient-text">Every Industry</span>
+            {t('useCases.title1')}
+            <span className="block gradient-text">{t('useCases.title2')}</span>
           </h2>
           
           <p className="text-xl text-secondary-600 max-w-3xl mx-auto leading-relaxed">
-            From agriculture to healthcare, our robotics solutions help industries evolve — enabling smarter decisions and driving sustainable progress.
+            {t('useCases.subtitle')}
           </p>
         </motion.div>
 
@@ -203,6 +172,18 @@ const UseCasesSection = () => {
               </p>
             </div>
 
+            {/* Benefits */}
+            <div className="space-y-4">
+              {useCases[activeCase].benefits && useCases[activeCase].benefits.map((benefit, index) => (
+                <div key={index} className="flex items-center space-x-4">
+                  <div className="p-2 bg-success-100 rounded-lg">
+                    <TrendingUp className="h-5 w-5 text-success-600" />
+                  </div>
+                  <span className="text-secondary-700 font-medium">{benefit}</span>
+                </div>
+              ))}
+            </div>
+
             {/* CTA */}
             <motion.button
               className="inline-flex items-center px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-all duration-300 hover:shadow-lg hover:shadow-primary-600/25 group"
@@ -210,7 +191,7 @@ const UseCasesSection = () => {
               whileTap={{ scale: 0.98 }}
               onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
             >
-              <span>Learn More About {useCases[activeCase].title.split(' ')[0]}</span>
+              <span>{t('useCases.learnMoreBtn')} {useCases[activeCase].title.split(' ')[0]}</span>
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </motion.button>
           </div>
