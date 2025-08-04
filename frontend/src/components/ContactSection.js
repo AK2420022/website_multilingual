@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle, User, Building, MessageSquare } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -13,19 +14,9 @@ const ContactSection = () => {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useLanguage();
 
-  const industries = [
-    'Agriculture',
-    'Manufacturing',
-    'Healthcare',
-    'Logistics & Warehousing',
-    'Construction',
-    'Energy & Utilities',
-    'Automotive',
-    'Food & Beverage',
-    'Pharmaceuticals',
-    'Other'
-  ];
+  const industries = t('contact.form.industries');
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -61,16 +52,16 @@ const ContactSection = () => {
   const contactInfo = [
     {
       icon: Mail,
-      title: 'Email Us',
-      info: 'contact@reksai-robotics.com',
-      description: 'Get in touch for inquiries'
+      title: t('contact.contactInfo.email.title'),
+      info: t('contact.contactInfo.email.info'),
+      description: t('contact.contactInfo.email.description')
     },
     {
       icon: MapPin,
-      title: 'Visit Us',
-      info: 'Aachen, Germany',
-      info2: 'Bangalore, India',      
-      description: 'Innovation headquarters'
+      title: t('contact.contactInfo.location.title'),
+      info: t('contact.contactInfo.location.info'),
+      info2: t('contact.contactInfo.location.info2'),
+      description: t('contact.contactInfo.location.description')
     }
   ];
 
@@ -102,17 +93,16 @@ const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <MessageSquare className="h-4 w-4" />
-            <span>Get Started Today</span>
+            <span>{t('contact.badge')}</span>
           </motion.div>
 
           <h2 className="text-5xl md:text-6xl font-bold text-secondary-900 mb-6">
-            Ready to Transform
-            <span className="block gradient-text">Your Industry?</span>
+            {t('contact.title1')}
+            <span className="block gradient-text">{t('contact.title2')}</span>
           </h2>
           
           <p className="text-xl text-secondary-600 max-w-3xl mx-auto leading-relaxed">
-            Connect with our robotics experts to explore how our solutions can 
-            enhance your operations and support your growth.
+            {t('contact.subtitle')}
           </p>
         </motion.div>
 
@@ -126,10 +116,9 @@ const ContactSection = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div>
-              <h3 className="text-3xl font-bold text-secondary-900 mb-4">Let's Connect</h3>
+              <h3 className="text-3xl font-bold text-secondary-900 mb-4">{t('contact.leftTitle')}</h3>
               <p className="text-secondary-600 text-lg leading-relaxed">
-                Our team of specialists is ready to help you explore the possibilities 
-                of intelligent automation for your specific industry needs.
+                {t('contact.leftSubtitle')}
               </p>
             </div>
 
@@ -152,11 +141,11 @@ const ContactSection = () => {
                     <div>
                       <h4 className="text-secondary-900 font-semibold text-lg">{contact.title}</h4>
                       <p className="text-primary-600 font-medium">{contact.info}</p>
-                       {index === 1 ? (
-            <p className="text-primary-600 font-medium">{contact.info2}</p>
-          ) : (
-            <p className="text-secondary-500 text-sm">{contact.description}</p>
-          )}
+                      {index === 1 ? (
+                        <p className="text-primary-600 font-medium">{contact.info2}</p>
+                      ) : (
+                        <p className="text-secondary-500 text-sm">{contact.description}</p>
+                      )}
                     </div>
                   </motion.div>
                 );
@@ -171,20 +160,14 @@ const ContactSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              <h4 className="text-secondary-900 font-semibold text-lg mb-3">What to Expect</h4>
+              <h4 className="text-secondary-900 font-semibold text-lg mb-3">{t('contact.expectations.title')}</h4>
               <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="h-5 w-5 text-success-500 flex-shrink-0" />
-                  <span className="text-secondary-700">Personalized consultation</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="h-5 w-5 text-success-500 flex-shrink-0" />
-                  <span className="text-secondary-700">Custom robotics solution assessment</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="h-5 w-5 text-success-500 flex-shrink-0" />
-                  <span className="text-secondary-700">ROI analysis and implementation roadmap</span>
-                </div>
+                {t('contact.expectations.items').map((item, index) => (
+                  <div key={index} className="flex items-center space-x-3">
+                    <CheckCircle className="h-5 w-5 text-success-500 flex-shrink-0" />
+                    <span className="text-secondary-700">{item}</span>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </motion.div>
@@ -198,13 +181,13 @@ const ContactSection = () => {
           >
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6 p-8 bg-white/90 backdrop-blur-sm border border-primary-100 rounded-3xl shadow-xl">
-                <h3 className="text-2xl font-bold text-secondary-900 mb-6">Send Us a Message</h3>
+                <h3 className="text-2xl font-bold text-secondary-900 mb-6">{t('contact.form.title')}</h3>
                 
                 {/* Name Fields */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-secondary-700 text-sm font-medium mb-2">
-                      First Name *
+                      {t('contact.form.fields.firstName')} *
                     </label>
                     <div className="relative">
                       <User className="absolute left-3 top-3 h-5 w-5 text-secondary-400" />
@@ -215,13 +198,13 @@ const ContactSection = () => {
                         onChange={handleInputChange}
                         required
                         className="w-full pl-11 pr-4 py-3 bg-white border border-primary-200 rounded-xl text-secondary-900 placeholder-secondary-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300"
-                        placeholder="John"
+                        placeholder={t('contact.form.placeholders.firstName')}
                       />
                     </div>
                   </div>
                   <div>
                     <label className="block text-secondary-700 text-sm font-medium mb-2">
-                      Last Name *
+                      {t('contact.form.fields.lastName')} *
                     </label>
                     <input
                       type="text"
@@ -230,7 +213,7 @@ const ContactSection = () => {
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white border border-primary-200 rounded-xl text-secondary-900 placeholder-secondary-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300"
-                      placeholder="Doe"
+                      placeholder={t('contact.form.placeholders.lastName')}
                     />
                   </div>
                 </div>
@@ -238,7 +221,7 @@ const ContactSection = () => {
                 {/* Email */}
                 <div>
                   <label className="block text-secondary-700 text-sm font-medium mb-2">
-                    Email Address *
+                    {t('contact.form.fields.email')} *
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-3 h-5 w-5 text-secondary-400" />
@@ -249,7 +232,7 @@ const ContactSection = () => {
                       onChange={handleInputChange}
                       required
                       className="w-full pl-11 pr-4 py-3 bg-white border border-primary-200 rounded-xl text-secondary-900 placeholder-secondary-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300"
-                      placeholder="john.doe@company.com"
+                      placeholder={t('contact.form.placeholders.email')}
                     />
                   </div>
                 </div>
@@ -257,7 +240,7 @@ const ContactSection = () => {
                 {/* Company */}
                 <div>
                   <label className="block text-secondary-700 text-sm font-medium mb-2">
-                    Company Name *
+                    {t('contact.form.fields.company')} *
                   </label>
                   <div className="relative">
                     <Building className="absolute left-3 top-3 h-5 w-5 text-secondary-400" />
@@ -268,7 +251,7 @@ const ContactSection = () => {
                       onChange={handleInputChange}
                       required
                       className="w-full pl-11 pr-4 py-3 bg-white border border-primary-200 rounded-xl text-secondary-900 placeholder-secondary-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300"
-                      placeholder="Your Company"
+                      placeholder={t('contact.form.placeholders.company')}
                     />
                   </div>
                 </div>
@@ -276,7 +259,7 @@ const ContactSection = () => {
                 {/* Industry */}
                 <div>
                   <label className="block text-secondary-700 text-sm font-medium mb-2">
-                    Industry *
+                    {t('contact.form.fields.industry')} *
                   </label>
                   <select
                     name="industry"
@@ -285,7 +268,7 @@ const ContactSection = () => {
                     required
                     className="w-full px-4 py-3 bg-white border border-primary-200 rounded-xl text-secondary-900 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300"
                   >
-                    <option value="">Select your industry</option>
+                    <option value="">{t('contact.form.placeholders.industry')}</option>
                     {industries.map((industry) => (
                       <option key={industry} value={industry} className="bg-white">
                         {industry}
@@ -297,7 +280,7 @@ const ContactSection = () => {
                 {/* Message */}
                 <div>
                   <label className="block text-secondary-700 text-sm font-medium mb-2">
-                    Message
+                    {t('contact.form.fields.message')}
                   </label>
                   <textarea
                     name="message"
@@ -305,7 +288,7 @@ const ContactSection = () => {
                     onChange={handleInputChange}
                     rows={4}
                     className="w-full px-4 py-3 bg-white border border-primary-200 rounded-xl text-secondary-900 placeholder-secondary-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300 resize-none"
-                    placeholder="Tell us about your robotics automation needs..."
+                    placeholder={t('contact.form.placeholders.message')}
                   />
                 </div>
 
@@ -320,11 +303,11 @@ const ContactSection = () => {
                   {isSubmitting ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                      <span>Sending Message...</span>
+                      <span>{t('contact.form.submitting')}</span>
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>{t('contact.form.submitButton')}</span>
                       <Send className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                     </>
                   )}
@@ -347,9 +330,9 @@ const ContactSection = () => {
                   <CheckCircle className="h-10 w-10 text-white" />
                 </motion.div>
                 
-                <h3 className="text-2xl font-bold text-secondary-900 mb-4">Message Sent Successfully!</h3>
+                <h3 className="text-2xl font-bold text-secondary-900 mb-4">{t('contact.form.successTitle')}</h3>
                 <p className="text-secondary-600 mb-8">
-                  Thank you for reaching out to Reksai Robotics. We have received your inquiry and our team will be in touch with you soon.
+                  {t('contact.form.successMessage')}
                 </p>
                 
                 <motion.button
@@ -358,7 +341,7 @@ const ContactSection = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  Send Another Message
+                  {t('contact.form.anotherMessage')}
                 </motion.button>
               </motion.div>
             )}
