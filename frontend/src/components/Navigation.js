@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Cpu } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,9 +19,9 @@ const Navigation = () => {
   }, []);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'Ecosystem', href: '#ecosystem' },
-    { name: 'Use Cases', href: '#use-cases' },
+    { name: t('nav.home'), href: '#home' },
+    { name: t('nav.ecosystem'), href: '#ecosystem' },
+    { name: t('nav.useCases'), href: '#use-cases' },
   ];
 
   return (
@@ -50,7 +53,7 @@ const Navigation = () => {
               <h1 className="text-2xl font-bold text-secondary-900">
                 Reksai <span className="gradient-text">Robotics</span>
               </h1>
-              <p className="text-xs text-secondary-500">Engineering Robotics Ecosystems</p>
+              <p className="text-xs text-secondary-500">{t('hero.companyTagline')}</p>
             </div>
           </motion.div>
 
@@ -70,6 +73,15 @@ const Navigation = () => {
               </motion.a>
             ))}
             
+            {/* Language Switcher */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+            >
+              <LanguageSwitcher />
+            </motion.div>
+            
             <motion.button
               className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-all duration-300 hover:shadow-lg hover:shadow-primary-600/25"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -79,12 +91,13 @@ const Navigation = () => {
               whileTap={{ scale: 0.95 }}
               onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
             >
-              Contact
+              {t('nav.contact')}
             </motion.button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center space-x-4">
+            <LanguageSwitcher />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-secondary-600 hover:text-secondary-900 transition-colors duration-300"
@@ -121,7 +134,7 @@ const Navigation = () => {
                   document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Get Started
+                {t('nav.getStarted')}
               </button>
             </div>
           </motion.div>
