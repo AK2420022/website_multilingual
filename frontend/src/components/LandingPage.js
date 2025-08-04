@@ -1,22 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Cpu, 
-  Zap, 
-  Shield, 
-  Users, 
-  Globe,
-  Mail,
-  Phone,
-  MapPin,
-  CheckCircle,
-  PlayCircle,
-  Sparkles,
-  Brain,
-  Cog,
-  Heart
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useLanguage } from '../i18n/LanguageContext';
 import HeroSection from './HeroSectionSimple';
 import EcosystemSection from './EcosystemSection';
 import UseCasesSection from './UseCasesSection';
@@ -26,6 +10,7 @@ import Footer from './Footer';
 
 const LandingPage = () => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setIsLoaded(true);
@@ -36,7 +21,7 @@ const LandingPage = () => {
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="flex items-center space-x-4">
           <div className="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-secondary-900 font-medium">Loading Reksai Robotics...</span>
+          <span className="text-secondary-900 font-medium">{t('loading')}</span>
         </div>
       </div>
     );
